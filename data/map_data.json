@@ -1,0 +1,367 @@
+[
+ {
+  "name": "آل علي الثانوية",
+  "lat": 17.3724,
+  "lng": 43.1272,
+  "records": [
+   {
+    "year": 1444,
+    "gender": "M",
+    "track": "Scientific",
+    "score": 58.71,
+    "rank": 1848
+   },
+   {
+    "year": 1445,
+    "gender": "M",
+    "track": "Scientific",
+    "score": 58.08,
+    "rank": 1807
+   }
+  ],
+  "avg_score": 58.39,
+  "best_rank": 1807,
+  "n": 2
+ },
+ {
+  "name": "الثانوية الأولى بأبو عريش",
+  "lat": 16.96,
+  "lng": 42.8258,
+  "records": [
+   {
+    "year": 1444,
+    "gender": "F",
+    "track": "Scientific",
+    "score": 65.47,
+    "rank": 1739
+   },
+   {
+    "year": 1445,
+    "gender": "F",
+    "track": "Scientific",
+    "score": 62.1,
+    "rank": 1911
+   }
+  ],
+  "avg_score": 63.78,
+  "best_rank": 1739,
+  "n": 2
+ },
+ {
+  "name": "الثانوية الأولى بإسكان الحصمة",
+  "lat": 16.8247,
+  "lng": 42.9546,
+  "records": [
+   {
+    "year": 1444,
+    "gender": "F",
+    "track": "Scientific",
+    "score": 62.32,
+    "rank": 2043
+   },
+   {
+    "year": 1444,
+    "gender": "F",
+    "track": "Literary",
+    "score": 63.93,
+    "rank": 1411
+   },
+   {
+    "year": 1445,
+    "gender": "F",
+    "track": "Scientific",
+    "score": 59.76,
+    "rank": 2137
+   },
+   {
+    "year": 1445,
+    "gender": "F",
+    "track": "Literary",
+    "score": 64.83,
+    "rank": 658
+   }
+  ],
+  "avg_score": 62.71,
+  "best_rank": 658,
+  "n": 4
+ },
+ {
+  "name": "الثانوية الأولى بإسكان السهي",
+  "lat": 16.5169,
+  "lng": 42.8053,
+  "records": [
+   {
+    "year": 1444,
+    "gender": "F",
+    "track": "Scientific",
+    "score": 64.46,
+    "rank": 1866
+   },
+   {
+    "year": 1444,
+    "gender": "F",
+    "track": "Literary",
+    "score": 64.72,
+    "rank": 1369
+   },
+   {
+    "year": 1445,
+    "gender": "F",
+    "track": "Scientific",
+    "score": 60.63,
+    "rank": 2073
+   }
+  ],
+  "avg_score": 63.27,
+  "best_rank": 1369,
+  "n": 3
+ },
+ {
+  "name": "الثانوية الأولى بالأحد",
+  "lat": 16.7126,
+  "lng": 42.9532,
+  "records": [
+   {
+    "year": 1444,
+    "gender": "F",
+    "track": "Scientific",
+    "score": 68.63,
+    "rank": 1365
+   },
+   {
+    "year": 1444,
+    "gender": "F",
+    "track": "Literary",
+    "score": 65.97,
+    "rank": 1252
+   },
+   {
+    "year": 1445,
+    "gender": "F",
+    "track": "Scientific",
+    "score": 65.77,
+    "rank": 1367
+   }
+  ],
+  "avg_score": 66.79,
+  "best_rank": 1252,
+  "n": 3
+ },
+ {
+  "name": "الثانوية الأولى بالعارضة",
+  "lat": 17.0367,
+  "lng": 43.0871,
+  "records": [
+   {
+    "year": 1444,
+    "gender": "F",
+    "track": "Scientific",
+    "score": 63.26,
+    "rank": 1975
+   },
+   {
+    "year": 1444,
+    "gender": "F",
+    "track": "Literary",
+    "score": 66.85,
+    "rank": 1159
+   },
+   {
+    "year": 1445,
+    "gender": "F",
+    "track": "Scientific",
+    "score": 60.86,
+    "rank": 2045
+   },
+   {
+    "year": 1445,
+    "gender": "F",
+    "track": "Literary",
+    "score": 67.73,
+    "rank": 534
+   }
+  ],
+  "avg_score": 64.67,
+  "best_rank": 534,
+  "n": 4
+ },
+ {
+  "name": "الثانوية الأولى بجازان",
+  "lat": 16.9257,
+  "lng": 42.5573,
+  "records": [
+   {
+    "year": 1444,
+    "gender": "F",
+    "track": "Scientific",
+    "score": 71.55,
+    "rank": 879
+   },
+   {
+    "year": 1445,
+    "gender": "F",
+    "track": "Scientific",
+    "score": 67.84,
+    "rank": 966
+   }
+  ],
+  "avg_score": 69.69,
+  "best_rank": 879,
+  "n": 2
+ },
+ {
+  "name": "الثانوية الأولى بصامطة",
+  "lat": 16.596,
+  "lng": 42.9469,
+  "records": [
+   {
+    "year": 1444,
+    "gender": "F",
+    "track": "Scientific",
+    "score": 69.46,
+    "rank": 1241
+   },
+   {
+    "year": 1444,
+    "gender": "F",
+    "track": "Literary",
+    "score": 65.48,
+    "rank": 1303
+   },
+   {
+    "year": 1445,
+    "gender": "F",
+    "track": "Scientific",
+    "score": 66.41,
+    "rank": 1259
+   }
+  ],
+  "avg_score": 67.12,
+  "best_rank": 1241,
+  "n": 3
+ },
+ {
+  "name": "الثانوية الثالثة بأبو عريش",
+  "lat": 16.9575,
+  "lng": 42.8334,
+  "records": [
+   {
+    "year": 1444,
+    "gender": "F",
+    "track": "Scientific",
+    "score": 67.32,
+    "rank": 1541
+   },
+   {
+    "year": 1445,
+    "gender": "F",
+    "track": "Scientific",
+    "score": 65.24,
+    "rank": 1461
+   }
+  ],
+  "avg_score": 66.28,
+  "best_rank": 1461,
+  "n": 2
+ },
+ {
+  "name": "الثانوية الثالثة بالأحد",
+  "lat": 16.7113,
+  "lng": 42.959,
+  "records": [
+   {
+    "year": 1444,
+    "gender": "F",
+    "track": "Scientific",
+    "score": 64.96,
+    "rank": 1804
+   },
+   {
+    "year": 1444,
+    "gender": "F",
+    "track": "Literary",
+    "score": 64.86,
+    "rank": 1359
+   },
+   {
+    "year": 1445,
+    "gender": "F",
+    "track": "Scientific",
+    "score": 62.14,
+    "rank": 1907
+   },
+   {
+    "year": 1445,
+    "gender": "F",
+    "track": "Literary",
+    "score": 63.47,
+    "rank": 691
+   }
+  ],
+  "avg_score": 63.86,
+  "best_rank": 691,
+  "n": 4
+ },
+ {
+  "name": "الثانوية الثالثة بجازان",
+  "lat": 16.9072,
+  "lng": 42.5668,
+  "records": [
+   {
+    "year": 1444,
+    "gender": "F",
+    "track": "Scientific",
+    "score": 64.88,
+    "rank": 1818
+   },
+   {
+    "year": 1445,
+    "gender": "F",
+    "track": "Scientific",
+    "score": 62.61,
+    "rank": 1845
+   }
+  ],
+  "avg_score": 63.74,
+  "best_rank": 1818,
+  "n": 2
+ },
+ {
+  "name": "الثانوية الثالثة بصامطة",
+  "lat": 16.6043,
+  "lng": 42.9503,
+  "records": [
+   {
+    "year": 1444,
+    "gender": "F",
+    "track": "Scientific",
+    "score": 66.96,
+    "rank": 1587
+   },
+   {
+    "year": 1444,
+    "gender": "F",
+    "track": "Literary",
+    "score": 63.77,
+    "rank": 1416
+   },
+   {
+    "year": 1445,
+    "gender": "F",
+    "track": "Scientific",
+    "score": 66.23,
+    "rank": 1290
+   },
+   {
+    "year": 1445,
+    "gender": "F",
+    "track": "Literary",
+    "score": 65.05,
+    "rank": 649
+   }
+  ],
+  "avg_score": 65.5,
+  "best_rank": 649,
+  "n": 4
+ }
+]

@@ -1,0 +1,5 @@
+pandas>=2.0
+jupyter
+notebook
+# Optional, only for live geocoding of additional schools:
+# googlemaps>=4.10
