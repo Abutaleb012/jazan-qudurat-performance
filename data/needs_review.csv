@@ -3,7 +3,7 @@ school_clean,latitude,longitude,matched_place,geocoder,reason
 الثانوية الأولى بإسكان الخارش,16.6518935,42.9403719,الإبتدائية الأولى بإسكان الخارش,google_places,type_or_name_mismatch
 تحفيظ الداير الثانوية,17.3405964,43.1355756,متوسطة تحفيظ الداير بنين,google_places,type_or_name_mismatch
 ثانوية آل مشحنة,17.6181302,42.8192801,The educational complex Mahnh,google_places,outside_jazan_box
-ثانوية أبو السداد,17.7207208,42.2074784,അബു അൽ-സദാദ് സെക്കൻഡറി സ്കൂൾ,google_places,outside_jazan_box
+ثانوية أبو السداد,17.7217285,42.2092564,ثانوية أبو السداد - مسارات,google_places,outside_jazan_box
 ثانوية أبوالسداد,17.7207208,42.2074784,അബു അൽ-സദാദ് സെക്കൻഡറി സ്കൂൾ,google_places,outside_jazan_box
 ثانوية أسماء بنت أبي بكر,17.9293968,41.9512347,Elementary girl Abu Bakr names and medium Alnorin,google_places,outside_jazan_box
 ثانوية الأمير محمد بن نايف بالقصبة,21.6185953,39.1996492,الامير نايف بن عبدالعزيز المتوسطة,google_places,outside_jazan_box
@@ -18,21 +18,16 @@ school_clean,latitude,longitude,matched_place,geocoder,reason
 ثانوية السادلية,16.9233913,42.8251786,ابتدائية السادلية,google_places,type_or_name_mismatch
 ثانوية الشقيق,17.7204226,42.024754,مدرسة ثانوية الشقيق للبنات,google_places,outside_jazan_box
 ثانوية الشقيق مقررات,17.7204226,42.024754,مدرسة ثانوية الشقيق للبنات,google_places,outside_jazan_box
-ثانوية الشواجرة,16.9942191,42.5900332,مدرسة الشواجرة الابتدائية والمتوسطة (بنات),google_places,type_or_name_mismatch
 ثانوية الشيماء بنت الحارث,21.445239,40.4894559,Complex Shaimaa girl Harith Women,google_places,outside_jazan_box
-ثانوية الطوال,32.1736252,35.59919319999999,مدرسة الطوال الجنوبي الثانويه الشاملة للبنين,google_places,outside_jazan_box
 ثانوية العالية,17.2672119,42.5371658,متوسطة العالية,google_places,type_or_name_mismatch
-ثانوية العالية مقررات,24.1741243,47.346317,ثانوية العالية و متوسط العالية و ابتدائي العالية والروضة 18,google_places,outside_jazan_box
 ثانوية العباس بن عبدالمطلب,24.4526079,39.5244325,Secondary Abbas bin Muttalib Benin,google_places,outside_jazan_box
-ثانوية القوز,18.971574,41.3149779,ثانوية القدس - مسارات بالقوز,google_places,outside_jazan_box
+ثانوية القوز,18.9889912,41.2838748,ثانوية طيبة في القوز,google_places,outside_jazan_box
 ثانوية المروة,21.8276275,39.2079326,Marwa High School,google_places,outside_jazan_box
 ثانوية المعبوج,16.9039986,42.5982541,ابتدائية المعبوج,google_places,type_or_name_mismatch
 ثانوية الملك فهد بمحلية,16.9389335,42.6430045,متوسطة الملك فهد بمحلية,google_places,type_or_name_mismatch
-ثانوية النعمان بن مالك,24.5155408,39.5761601,Numan Bin Malek Secondary School,google_places,outside_jazan_box
 ثانوية بيش الثالثة,20.0174027,42.6146622,الثانوية الثالثة بنات ببيشة بيشة,google_places,outside_jazan_box
 ثانوية تحفيظ الريث,17.6088149,42.8487091,متوسطة وثانوية تحفيظ الريث,google_places,outside_jazan_box
 ثانوية تحفيظ القرآن الكريم بالأحد,16.8942259,42.5570256,ابتدئية ومتوسطة تحفيظ القران الكريم بجازان,google_places,type_or_name_mismatch
-ثانوية تحفيظ القرآن الكريم بديحمة,16.8942259,42.5570256,ابتدئية ومتوسطة تحفيظ القران الكريم بجازان,google_places,type_or_name_mismatch
 ثانوية حطين,21.5864074,39.169353,مدارس حطين الأهلية للبنات,google_places,outside_jazan_box
 ثانوية خالد بن الوليد,21.5813158,39.1739415,Khaled bin Alwaleed Secondary School,google_places,outside_jazan_box
 ثانوية خالد بن الوليد لتحفيظ القرآن,25.345567,55.4138063,Khalid Bin Waleed Quran Memorization Center (For Boys),google_places,outside_jazan_box
@@ -50,13 +45,15 @@ school_clean,latitude,longitude,matched_place,geocoder,reason
 ثانوية عائشة بنت أبي بكر الصديق,24.4341266,39.4820905,Aisha bint Abi Makr High School,google_places,outside_jazan_box
 ثانوية عبدالله بن عمر بالسلب,16.8810707,43.1163696,مدرسة عبد الله بن عمر الابتدائية والمتوسطة بالسلب,google_places,type_or_name_mismatch
 ثانوية عتود,17.6370977,42.2217919,ثانوية عتود للبنات,google_places,outside_jazan_box
-ثانوية عمر بن عبدالعزيز,21.6158297,39.1863374,Omar bin Abdul Aziz Secondary School,google_places,outside_jazan_box
+ثانوية عقيل بن أبي طالب الليلية بجازان,18.8499279,42.0582977,ابتدائية عقيل بن أبي طالب بآل حديلة,google_places,outside_jazan_box
+ثانوية عمر بن عبدالعزيز,21.5776593,39.2211502,Omar Ibn AlKhattab Secondary School,google_places,outside_jazan_box
 ثانوية عمرو بن قيس,16.9963939,42.9960709,متوسطة عمرو بن قيس,google_places,type_or_name_mismatch
 ثانوية عمير والخرادلة,16.9304054,42.6328797,ابتدائية عمير والخرادلة,google_places,type_or_name_mismatch
 ثانوية فرسان,16.6925381,42.10873489999999,ثانوية فرسان للبنات,google_places,outside_jazan_box
 ثانوية قرطبة,26.1066092,43.9773116,ثانوية قرطبة,google_places,outside_jazan_box
 ثانوية مصعب بن عمير بأم الحجل,16.8836843,42.912273,Musab bin Omair school,google_places,type_or_name_mismatch
+ثانوية هالة بنت خويلد لتعليم الكبار بأبو عريش,23.7674222,57.54945249999999,Hala bint kwiled school,google_places,outside_jazan_box
 ثانوية هجنبة الشقيق,17.7664183,41.9875225,Elementary and middle Hjunbh brother Benin,google_places,outside_jazan_box
-ثانوية وادي عمود,17.590973,43.0226778,مجمع مدارس وادي عمود للبنين,google_places,type_or_name_mismatch
+ثانوية وادي عمود,17.5917114,43.0218429,ابتدائية ومتوسطة وادي عمود للبنات,google_places,type_or_name_mismatch
 صلاح الدين الثانوية,31.9364682,35.9362907,Salah al-Din Secondary School for Boys,google_places,outside_jazan_box
 قرطبة الثانوية,24.4033845,39.6325867,ثانوية قرطبة - مسارات,google_places,outside_jazan_box

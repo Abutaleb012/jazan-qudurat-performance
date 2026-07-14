@@ -1183,6 +1183,30 @@
   "n": 4
  },
  {
+  "name": "ثانوية أسماء بنت سعيد بقائم العقم",
+  "lat": 17.0069601,
+  "lng": 43.1025198,
+  "records": [
+   {
+    "year": 1444,
+    "gender": "F",
+    "track": "Scientific",
+    "score": 61.66,
+    "rank": 2094
+   },
+   {
+    "year": 1445,
+    "gender": "F",
+    "track": "Scientific",
+    "score": 59.38,
+    "rank": 2165
+   }
+  ],
+  "avg_score": 60.52,
+  "best_rank": 2094,
+  "n": 2
+ },
+ {
   "name": "ثانوية أسيد بن حضير",
   "lat": 16.8315687,
   "lng": 42.965813,
@@ -2401,6 +2425,30 @@
   "n": 1
  },
  {
+  "name": "ثانوية الشواجرة",
+  "lat": 16.9923861,
+  "lng": 42.5912388,
+  "records": [
+   {
+    "year": 1444,
+    "gender": "M",
+    "track": "Scientific",
+    "score": 59.61,
+    "rank": 1745
+   },
+   {
+    "year": 1445,
+    "gender": "M",
+    "track": "Scientific",
+    "score": 58.97,
+    "rank": 1676
+   }
+  ],
+  "avg_score": 59.29,
+  "best_rank": 1676,
+  "n": 2
+ },
+ {
   "name": "ثانوية الشيخ حافظ الحكمي",
   "lat": 16.5965277,
   "lng": 42.9382007,
@@ -2422,6 +2470,30 @@
   ],
   "avg_score": 57.26,
   "best_rank": 1959,
+  "n": 2
+ },
+ {
+  "name": "ثانوية الطوال",
+  "lat": 16.8655083,
+  "lng": 42.57194639999999,
+  "records": [
+   {
+    "year": 1444,
+    "gender": "M",
+    "track": "Scientific",
+    "score": 59.51,
+    "rank": 1757
+   },
+   {
+    "year": 1445,
+    "gender": "M",
+    "track": "Scientific",
+    "score": 58.63,
+    "rank": 1728
+   }
+  ],
+  "avg_score": 59.07,
+  "best_rank": 1728,
   "n": 2
  },
  {
@@ -3262,6 +3334,30 @@
   "n": 7
  },
  {
+  "name": "ثانوية النعمان بن مالك",
+  "lat": 16.7000296,
+  "lng": 43.0279595,
+  "records": [
+   {
+    "year": 1444,
+    "gender": "M",
+    "track": "Scientific",
+    "score": 59.08,
+    "rank": 1809
+   },
+   {
+    "year": 1445,
+    "gender": "M",
+    "track": "Scientific",
+    "score": 58.09,
+    "rank": 1802
+   }
+  ],
+  "avg_score": 58.59,
+  "best_rank": 1802,
+  "n": 2
+ },
+ {
   "name": "ثانوية الواصلي",
   "lat": 16.9461919,
   "lng": 42.6992933,
@@ -3590,6 +3686,30 @@
   "avg_score": 51.99,
   "best_rank": 453,
   "n": 3
+ },
+ {
+  "name": "ثانوية تحفيظ القرآن الكريم بديحمة",
+  "lat": 16.7086965,
+  "lng": 42.9488225,
+  "records": [
+   {
+    "year": 1444,
+    "gender": "M",
+    "track": "Literary",
+    "score": 61.02,
+    "rank": 298
+   },
+   {
+    "year": 1445,
+    "gender": "M",
+    "track": "Literary",
+    "score": 60.71,
+    "rank": 196
+   }
+  ],
+  "avg_score": 60.87,
+  "best_rank": 196,
+  "n": 2
  },
  {
   "name": "ثانوية تحفيظ القرآن بالعارضة",
@@ -4816,8 +4936,8 @@
  },
  {
   "name": "ثانوية فيفا الأولى",
-  "lat": 16.9256677,
-  "lng": 42.5573108,
+  "lat": 17.2622758105097,
+  "lng": 43.107705603330764,
   "records": [
    {
     "year": 1444,
@@ -5459,6 +5579,23 @@
   "avg_score": 64.98,
   "best_rank": 1581,
   "n": 2
+ },
+ {
+  "name": "ثانوية نيدالضالع مقررات",
+  "lat": 17.2539086,
+  "lng": 43.095004,
+  "records": [
+   {
+    "year": 1444,
+    "gender": "M",
+    "track": "Scientific",
+    "score": 66.88,
+    "rank": 777
+   }
+  ],
+  "avg_score": 66.88,
+  "best_rank": 777,
+  "n": 1
  },
  {
   "name": "ثانوية نيدمجبا",
