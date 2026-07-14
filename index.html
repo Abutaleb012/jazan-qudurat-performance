@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Jazan Qudurat Performance Atlas</title>
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600&family=IBM+Plex+Sans+Arabic:wght@400;500;600&display=swap" rel="stylesheet" />
+<style>
+  :root{
+    --deep:#0c272e; --panel:#0f333b; --panel2:#123c45;
+    --line:#24525b; --ink:#eaf3f0; --mut:#8fb0ad; --dim:#5f8a88;
+    --amber:#f4b942; --good:#46c39f; --mid:#e8b84b; --bad:#dd6363;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;height:100%}
+  body{
+    background:var(--deep); color:var(--ink);
+    font-family:"Inter",system-ui,sans-serif; overflow:hidden;
+  }
+  .wrap{display:flex; flex-direction:column; height:100vh}
+
+  /* Top bar */
+  header{
+    padding:14px 20px 12px; border-bottom:1px solid var(--line);
+    display:flex; align-items:flex-end; gap:24px; flex-wrap:wrap;
+    background:linear-gradient(180deg,#0e2d34,#0c272e);
+  }
+  .brand h1{
+    font-family:"Space Grotesk",sans-serif; font-weight:700;
+    font-size:20px; letter-spacing:-.02em; margin:0; line-height:1;
+  }
+  .brand .sub{color:var(--mut); font-size:11.5px; margin-top:5px; letter-spacing:.02em}
+  .brand .k{color:var(--amber)}
+  .brand .credit{color:var(--dim); font-size:10.5px; margin-top:6px; letter-spacing:.01em}
+  .brand .credit b{color:var(--mut); font-weight:600}
+
+  .filters{display:flex; gap:18px; flex-wrap:wrap; margin-left:auto}
+  .fld{display:flex; flex-direction:column; gap:5px}
+  .fld label{font-size:10px; text-transform:uppercase; letter-spacing:.12em; color:var(--dim)}
+  .seg{display:flex; background:#0a2228; border:1px solid var(--line); border-radius:7px; overflow:hidden}
+  .seg button{
+    background:transparent; border:0; color:var(--mut); cursor:pointer;
+    padding:6px 11px; font-size:12px; font-family:inherit; font-weight:500;
+    transition:.15s; white-space:nowrap;
+  }
+  .seg button:hover{color:var(--ink)}
+  .seg button.on{background:var(--amber); color:#08181c; font-weight:600}
+
+  /* Main */
+  main{flex:1; display:flex; min-height:0}
+  #map{flex:1; background:#0c272e}
+  .leaflet-container{background:#0c272e}
+
+  aside{
+    width:340px; border-left:1px solid var(--line); display:flex; flex-direction:column;
+    background:var(--panel);
+  }
+  .aside-head{padding:13px 16px 10px; border-bottom:1px solid var(--line)}
+  .aside-head .t{font-family:"Space Grotesk",sans-serif; font-weight:600; font-size:13px}
+  .aside-head .c{color:var(--mut); font-size:11px; margin-top:3px}
+  .rank-list{flex:1; overflow-y:auto; padding:6px 8px 40px}
+  .row{
+    display:grid; grid-template-columns:22px 1fr auto; gap:9px; align-items:center;
+    padding:8px 8px; border-radius:8px; cursor:pointer; transition:.12s;
+  }
+  .row:hover,.row.hot{background:#153e47}
+  .row .pos{font-family:"Space Grotesk",sans-serif; font-size:12px; color:var(--dim); text-align:right}
+  .row .nm{font-family:"IBM Plex Sans Arabic",sans-serif; direction:rtl; text-align:right;
+    font-size:13px; line-height:1.35; white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
+  .row .val{font-family:"Space Grotesk",sans-serif; font-weight:600; font-size:13px; min-width:44px; text-align:right}
+  .bar{grid-column:2 / 4; height:4px; border-radius:3px; background:#0a2228; overflow:hidden; margin-top:-2px}
+  .bar > i{display:block; height:100%; border-radius:3px}
+
+  /* Stat strip */
+  footer{
+    display:flex; gap:0; border-top:1px solid var(--line); background:#0d2a31;
+  }
+  .stat{padding:9px 18px; border-right:1px solid var(--line)}
+  .stat .n{font-family:"Space Grotesk",sans-serif; font-weight:600; font-size:16px}
+  .stat .l{font-size:10px; color:var(--mut); text-transform:uppercase; letter-spacing:.1em; margin-top:1px}
+  .legend{margin-left:auto; display:flex; align-items:center; gap:10px; padding:0 18px; color:var(--mut); font-size:11px}
+  .ramp{width:150px; height:9px; border-radius:5px}
+
+  /* Popup */
+  .leaflet-popup-content-wrapper{background:#0f333b; color:var(--ink); border:1px solid var(--line); border-radius:10px}
+  .leaflet-popup-tip{background:#0f333b; border:1px solid var(--line)}
+  .leaflet-popup-content{margin:12px 14px}
+  .pop .pn{font-family:"IBM Plex Sans Arabic",sans-serif; direction:rtl; text-align:right;
+    font-size:15px; font-weight:600; margin-bottom:8px}
+  .pop table{border-collapse:collapse; font-size:11.5px; width:100%}
+  .pop th{color:var(--dim); font-weight:500; text-align:left; padding:2px 8px 4px 0; text-transform:uppercase; letter-spacing:.06em; font-size:9.5px}
+  .pop td{padding:3px 8px 3px 0; border-top:1px solid #1c454d; font-family:"Space Grotesk",sans-serif}
+  .pill{display:inline-block; padding:1px 6px; border-radius:20px; font-size:10px; background:#14424b; color:var(--mut)}
+
+  a.attr{position:absolute; z-index:500}
+  .hint{position:absolute; left:14px; bottom:14px; z-index:500; background:#0f333bcc; backdrop-filter:blur(4px);
+    border:1px solid var(--line); border-radius:8px; padding:7px 11px; font-size:11px; color:var(--mut); max-width:230px}
+  @media (max-width:820px){
+    aside{display:none} .filters{margin-left:0}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="brand">
+      <h1>Jazan <span class="k">Qudurat</span> Performance Atlas</h1>
+      <div class="sub">School-level General Aptitude Test averages, <span class="k">1444 to 1445</span> Hijri, Education &amp; Training Evaluation Commission</div>
+      <div class="credit">Analysis and mapping by <b>Dr. Ali Abutaleb</b>, FUEL Professional Consulting &nbsp;&middot;&nbsp; github.com/Abutaleb012 &nbsp;&middot;&nbsp; Data: ETEC &nbsp;&middot;&nbsp; Generated 2026-07-14</div>
+    </div>
+    <div class="filters">
+      <div class="fld"><label>Year</label>
+        <div class="seg" id="segYear">
+          <button data-v="all" class="on">All</button>
+          <button data-v="1444">1444</button>
+          <button data-v="1445">1445</button>
+        </div>
+      </div>
+      <div class="fld"><label>School gender</label>
+        <div class="seg" id="segGender">
+          <button data-v="all" class="on">All</button>
+          <button data-v="F">Girls</button>
+          <button data-v="M">Boys</button>
+        </div>
+      </div>
+      <div class="fld"><label>Track</label>
+        <div class="seg" id="segTrack">
+          <button data-v="all" class="on">All</button>
+          <button data-v="Scientific">Scientific</button>
+          <button data-v="Literary">Literary</button>
+        </div>
+      </div>
+      <div class="fld"><label>Colour by</label>
+        <div class="seg" id="segMetric">
+          <button data-v="score" class="on">Avg score</button>
+          <button data-v="rank">Best national rank</button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <div id="map">
+      <div class="hint">Circle size and colour reflect the selected metric for the current filters. Hover the list and the map together.</div>
+    </div>
+    <aside>
+      <div class="aside-head">
+        <div class="t">Ranked schools</div>
+        <div class="c" id="asideCount"></div>
+      </div>
+      <div class="rank-list" id="rankList"></div>
+    </aside>
+  </main>
+
+  <footer>
+    <div class="stat"><div class="n" id="stSchools">0</div><div class="l">Schools shown</div></div>
+    <div class="stat"><div class="n" id="stAvg">0</div><div class="l">Mean score</div></div>
+    <div class="stat"><div class="n" id="stTop">0</div><div class="l">Best rank</div></div>
+    <div class="legend">
+      <span id="rampLo">low</span>
+      <div class="ramp" id="ramp"></div>
+      <span id="rampHi">high</span>
+    </div>
+  </footer>
+</div>
+
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script>
+const DATA = [{"name": "آل علي الثانوية", "lat": 17.3724, "lng": 43.1272, "records": [{"year": 1444, "gender": "M", "track": "Scientific", "score": 58.71, "rank": 1848}, {"year": 1445, "gender": "M", "track": "Scientific", "score": 58.08, "rank": 1807}], "avg_score": 58.39, "best_rank": 1807, "n": 2}, {"name": "الثانوية الأولى بأبو عريش", "lat": 16.96, "lng": 42.8258, "records": [{"year": 1444, "gender": "F", "track": "Scientific", "score": 65.47, "rank": 1739}, {"year": 1445, "gender": "F", "track": "Scientific", "score": 62.1, "rank": 1911}], "avg_score": 63.78, "best_rank": 1739, "n": 2}, {"name": "الثانوية الأولى بإسكان الحصمة", "lat": 16.8247, "lng": 42.9546, "records": [{"year": 1444, "gender": "F", "track": "Scientific", "score": 62.32, "rank": 2043}, {"year": 1444, "gender": "F", "track": "Literary", "score": 63.93, "rank": 1411}, {"year": 1445, "gender": "F", "track": "Scientific", "score": 59.76, "rank": 2137}, {"year": 1445, "gender": "F", "track": "Literary", "score": 64.83, "rank": 658}], "avg_score": 62.71, "best_rank": 658, "n": 4}, {"name": "الثانوية الأولى بإسكان السهي", "lat": 16.5169, "lng": 42.8053, "records": [{"year": 1444, "gender": "F", "track": "Scientific", "score": 64.46, "rank": 1866}, {"year": 1444, "gender": "F", "track": "Literary", "score": 64.72, "rank": 1369}, {"year": 1445, "gender": "F", "track": "Scientific", "score": 60.63, "rank": 2073}], "avg_score": 63.27, "best_rank": 1369, "n": 3}, {"name": "الثانوية الأولى بالأحد", "lat": 16.7126, "lng": 42.9532, "records": [{"year": 1444, "gender": "F", "track": "Scientific", "score": 68.63, "rank": 1365}, {"year": 1444, "gender": "F", "track": "Literary", "score": 65.97, "rank": 1252}, {"year": 1445, "gender": "F", "track": "Scientific", "score": 65.77, "rank": 1367}], "avg_score": 66.79, "best_rank": 1252, "n": 3}, {"name": "الثانوية الأولى بالعارضة", "lat": 17.0367, "lng": 43.0871, "records": [{"year": 1444, "gender": "F", "track": "Scientific", "score": 63.26, "rank": 1975}, {"year": 1444, "gender": "F", "track": "Literary", "score": 66.85, "rank": 1159}, {"year": 1445, "gender": "F", "track": "Scientific", "score": 60.86, "rank": 2045}, {"year": 1445, "gender": "F", "track": "Literary", "score": 67.73, "rank": 534}], "avg_score": 64.67, "best_rank": 534, "n": 4}, {"name": "الثانوية الأولى بجازان", "lat": 16.9257, "lng": 42.5573, "records": [{"year": 1444, "gender": "F", "track": "Scientific", "score": 71.55, "rank": 879}, {"year": 1445, "gender": "F", "track": "Scientific", "score": 67.84, "rank": 966}], "avg_score": 69.69, "best_rank": 879, "n": 2}, {"name": "الثانوية الأولى بصامطة", "lat": 16.596, "lng": 42.9469, "records": [{"year": 1444, "gender": "F", "track": "Scientific", "score": 69.46, "rank": 1241}, {"year": 1444, "gender": "F", "track": "Literary", "score": 65.48, "rank": 1303}, {"year": 1445, "gender": "F", "track": "Scientific", "score": 66.41, "rank": 1259}], "avg_score": 67.12, "best_rank": 1241, "n": 3}, {"name": "الثانوية الثالثة بأبو عريش", "lat": 16.9575, "lng": 42.8334, "records": [{"year": 1444, "gender": "F", "track": "Scientific", "score": 67.32, "rank": 1541}, {"year": 1445, "gender": "F", "track": "Scientific", "score": 65.24, "rank": 1461}], "avg_score": 66.28, "best_rank": 1461, "n": 2}, {"name": "الثانوية الثالثة بالأحد", "lat": 16.7113, "lng": 42.959, "records": [{"year": 1444, "gender": "F", "track": "Scientific", "score": 64.96, "rank": 1804}, {"year": 1444, "gender": "F", "track": "Literary", "score": 64.86, "rank": 1359}, {"year": 1445, "gender": "F", "track": "Scientific", "score": 62.14, "rank": 1907}, {"year": 1445, "gender": "F", "track": "Literary", "score": 63.47, "rank": 691}], "avg_score": 63.86, "best_rank": 691, "n": 4}, {"name": "الثانوية الثالثة بجازان", "lat": 16.9072, "lng": 42.5668, "records": [{"year": 1444, "gender": "F", "track": "Scientific", "score": 64.88, "rank": 1818}, {"year": 1445, "gender": "F", "track": "Scientific", "score": 62.61, "rank": 1845}], "avg_score": 63.74, "best_rank": 1818, "n": 2}, {"name": "الثانوية الثالثة بصامطة", "lat": 16.6043, "lng": 42.9503, "records": [{"year": 1444, "gender": "F", "track": "Scientific", "score": 66.96, "rank": 1587}, {"year": 1444, "gender": "F", "track": "Literary", "score": 63.77, "rank": 1416}, {"year": 1445, "gender": "F", "track": "Scientific", "score": 66.23, "rank": 1290}, {"year": 1445, "gender": "F", "track": "Literary", "score": 65.05, "rank": 649}], "avg_score": 65.5, "best_rank": 649, "n": 4}];
+
+const state = { year:'all', gender:'all', track:'all', metric:'score' };
+
+// ---- colour scale ---------------------------------------------------------
+function lerp(a,b,t){return a+(b-a)*t}
+function hex(c){return '#'+c.map(v=>Math.round(v).toString(16).padStart(2,'0')).join('')}
+const STOPS = [[221,99,99],[232,184,75],[70,195,159]]; // bad -> mid -> good
+function ramp(t){ // t in [0,1]
+  t=Math.max(0,Math.min(1,t));
+  const seg=t<0.5?0:1, lt=t<0.5?t/0.5:(t-0.5)/0.5;
+  return hex(STOPS[seg].map((c,i)=>lerp(c,STOPS[seg+1][i],lt)));
+}
+const SCORE_DOM=[57,71];
+const RANK_DOM=[500,2100]; // lower is better
+
+// ---- filtering ------------------------------------------------------------
+function filteredRecords(s){
+  return s.records.filter(r=>
+    (state.year==='all'||r.year==+state.year) &&
+    (state.gender==='all'||r.gender===state.gender) &&
+    (state.track==='all'||r.track===state.track));
+}
+function metricFor(recs){
+  if(!recs.length) return null;
+  if(state.metric==='score'){
+    const m=recs.reduce((a,r)=>a+r.score,0)/recs.length;
+    return {value:m, t:(m-SCORE_DOM[0])/(SCORE_DOM[1]-SCORE_DOM[0]), label:m.toFixed(1)};
+  }else{
+    const best=Math.min(...recs.map(r=>r.rank));
+    return {value:best, t:1-(best-RANK_DOM[0])/(RANK_DOM[1]-RANK_DOM[0]), label:String(best)};
+  }
+}
+function radius(t){return 8+t*16}
+
+// ---- map ------------------------------------------------------------------
+const map=L.map('map',{zoomControl:true,attributionControl:true})
+  .setView([16.86,42.88],9.4);
+L.tileLayer('https://{s}.basemaps.cartocdn.com/dark_nolabels/{z}/{x}/{y}{r}.png',{
+  attribution:'&copy; OpenStreetMap &copy; CARTO', subdomains:'abcd', maxZoom:19
+}).addTo(map);
+L.tileLayer('https://{s}.basemaps.cartocdn.com/dark_only_labels/{z}/{x}/{y}{r}.png',{
+  subdomains:'abcd', maxZoom:19, opacity:.55
+}).addTo(map);
+
+const markers=new Map();
+DATA.forEach(s=>{
+  const m=L.circleMarker([s.lat,s.lng],{
+    radius:10, weight:1.5, color:'#0c272e', fillColor:'#46c39f', fillOpacity:.9
+  }).addTo(map);
+  m.on('mouseover',()=>highlight(s.name,true));
+  m.on('mouseout',()=>highlight(s.name,false));
+  m.bindPopup('',{maxWidth:300});
+  m.on('click',()=>m.setPopupContent(popupHTML(s)));
+  markers.set(s.name,{marker:m,school:s});
+});
+
+function popupHTML(s){
+  const recs=filteredRecords(s).sort((a,b)=>a.year-b.year||a.track.localeCompare(b.track));
+  const rows=recs.map(r=>`<tr>
+     <td>${r.year}</td>
+     <td><span class="pill">${r.gender==='F'?'Girls':'Boys'}</span></td>
+     <td>${r.track}</td>
+     <td>${r.score.toFixed(1)}</td>
+     <td>${r.rank.toLocaleString()}</td></tr>`).join('');
+  return `<div class="pop"><div class="pn">${s.name}</div>
+    <table><thead><tr><th>Year</th><th></th><th>Track</th><th>Score</th><th>Nat. rank</th></tr></thead>
+    <tbody>${rows||'<tr><td colspan="5" style="color:var(--dim)">No records for these filters</td></tr>'}</tbody></table></div>`;
+}
+
+// ---- render ---------------------------------------------------------------
+const rankList=document.getElementById('rankList');
+function render(){
+  const rows=[];
+  DATA.forEach(s=>{
+    const recs=filteredRecords(s);
+    const mt=metricFor(recs);
+    const cell=markers.get(s.name);
+    if(!mt){ map.removeLayer(cell.marker); return; }
+    if(!map.hasLayer(cell.marker)) cell.marker.addTo(map);
+    const col=ramp(mt.t);
+    cell.marker.setStyle({fillColor:col});
+    cell.marker.setRadius(radius(mt.t));
+    if(cell.marker.isPopupOpen()) cell.marker.setPopupContent(popupHTML(s));
+    rows.push({s,mt,col});
+  });
+
+  rows.sort((a,b)=> state.metric==='score' ? b.mt.value-a.mt.value : a.mt.value-b.mt.value);
+
+  rankList.innerHTML='';
+  rows.forEach((r,i)=>{
+    const el=document.createElement('div');
+    el.className='row'; el.dataset.name=r.s.name;
+    el.innerHTML=`<div class="pos">${i+1}</div>
+      <div class="nm">${r.s.name}</div>
+      <div class="val" style="color:${r.col}">${r.mt.label}</div>
+      <div class="bar"><i style="width:${Math.max(6,r.mt.t*100)}%;background:${r.col}"></i></div>`;
+    el.onmouseenter=()=>highlight(r.s.name,true);
+    el.onmouseleave=()=>highlight(r.s.name,false);
+    el.onclick=()=>{const c=markers.get(r.s.name); map.setView([r.s.lat,r.s.lng],11,{animate:true});
+      c.marker.setPopupContent(popupHTML(r.s)); c.marker.openPopup();};
+    rankList.appendChild(el);
+  });
+
+  // stats
+  const scoreVals=rows.flatMap(r=>filteredRecords(r.s).map(x=>x.score));
+  const bestRank=Math.min(...rows.flatMap(r=>filteredRecords(r.s).map(x=>x.rank)));
+  document.getElementById('stSchools').textContent=rows.length;
+  document.getElementById('stAvg').textContent= scoreVals.length? (scoreVals.reduce((a,b)=>a+b,0)/scoreVals.length).toFixed(1):'--';
+  document.getElementById('stTop').textContent= isFinite(bestRank)? bestRank.toLocaleString():'--';
+  document.getElementById('asideCount').textContent=`${rows.length} placed schools, ranked by ${state.metric==='score'?'average score':'best national rank'}`;
+
+  // legend
+  const ramps=[];for(let i=0;i<=10;i++)ramps.push(ramp(i/10));
+  document.getElementById('ramp').style.background=`linear-gradient(90deg,${ramps.join(',')})`;
+  if(state.metric==='score'){document.getElementById('rampLo').textContent=SCORE_DOM[0];document.getElementById('rampHi').textContent=SCORE_DOM[1];}
+  else{document.getElementById('rampLo').textContent='rank '+RANK_DOM[1];document.getElementById('rampHi').textContent='rank '+RANK_DOM[0];}
+}
+
+let hotName=null;
+function highlight(name,on){
+  const cell=markers.get(name); if(!cell) return;
+  if(on){cell.marker.setStyle({color:'#f4b942',weight:3}); cell.marker.bringToFront();}
+  else{cell.marker.setStyle({color:'#0c272e',weight:1.5});}
+  document.querySelectorAll('.row').forEach(r=>r.classList.toggle('hot', on && r.dataset.name===name));
+}
+
+// ---- controls -------------------------------------------------------------
+function wire(id,key){
+  document.querySelectorAll(`#${id} button`).forEach(b=>{
+    b.onclick=()=>{
+      document.querySelectorAll(`#${id} button`).forEach(x=>x.classList.remove('on'));
+      b.classList.add('on'); state[key]=b.dataset.v; render();
+    };
+  });
+}
+wire('segYear','year'); wire('segGender','gender'); wire('segTrack','track'); wire('segMetric','metric');
+
+render();
+</script>
+</body>
+</html>
